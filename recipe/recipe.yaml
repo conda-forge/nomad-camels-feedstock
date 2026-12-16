@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: nomad-camels
-  version: "1.6.0"
+  version: "1.11.1"
 
 package:
   name: ${{ name|lower }}
@@ -10,10 +10,10 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/nomad_camels-${{ version }}.tar.gz
-  sha256: 24c2e9fafabeaf2c17995111e04a4b80de8f5a338a1d2e139b94e538ff4be2ee
+  sha256: ad5415ce78eaaf951985f3820232a2621d063d7a7d77a45d51af663da4d8eca1
 
 build:
-  number: 3
+  number: 0
   skip: ${{ 'ture' if match(python, "<3.11") else '' }}
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
